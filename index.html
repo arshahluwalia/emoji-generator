@@ -33,6 +33,38 @@
         }
     </style>     
 </head>
-<body> 
+<body>
+    <h1>Emoji Mood Generator</h1>
+    <input type="text" id="moodInput" placeholder="Enter your mood...">
+    <button onclick="generateEmoji()">Generate Emoji</button>
+    <div id="emojiOutput" class="emoji"></div>
+    <script>
+        function generateEmoji() {
+            const mood = document.getElementById('moodInput').value.toLowerCase();
+            let emoji = '';
+            
+            switch(mood) {
+                case 'happy':
+                    emoji = '😊';
+                    break;
+                case 'sad':
+                    emoji = '😢';
+                    break;
+                case 'angry':
+                    emoji = '😠';
+                    break;
+                case 'excited':
+                    emoji = '🤩';
+                    break;
+                case 'tired':
+                    emoji = '😴';
+                    break;
+                default:
+                    emoji = '❓';
+            }
+            
+            document.getElementById('emojiOutput').textContent = emoji;
+        }
+    </script>
 </body>
 </html>
